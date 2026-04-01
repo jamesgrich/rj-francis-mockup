@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R.J. Francis Motorcycles — Redesign Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #7CB342;
+      --green-dark:  #558B2F;
+      --green-deeper:#33691E;
+      --green-light: #9CCC65;
+      --green-pale:  #F1F8E9;
+      --ink:         #1A1A1A;
+      --ink-mid:     #424242;
+      --ink-light:   #757575;
+      --surface:     #FFFFFF;
+      --surface-2:   #F7F9F4;
+      --border:      #E0E0E0;
+      --elev1: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.24);
+      --elev2: 0 3px 6px rgba(0,0,0,.16), 0 3px 6px rgba(0,0,0,.23);
+      --elev3: 0 10px 20px rgba(0,0,0,.19), 0 6px 6px rgba(0,0,0,.23);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 64px;
+      background: rgba(15,20,10,.94);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; padding: 0 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.5);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-img {
+      height: 40px; width: auto;
+      /* fallback badge if image fails */
+    }
+    .nav-logo-badge {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: 13px; letter-spacing: -.5px;
+    }
+    .nav-logo-text {
+      color: #fff; line-height: 1.2;
+    }
+    .nav-logo-text strong { display: block; font-size: 14px; font-weight: 700; }
+    .nav-logo-text span   { font-size: 11px; color: #aaa; font-weight: 400; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2px;
+      list-style: none; margin-left: auto;
+    }
+    .nav-links a {
+      color: #ccc; text-decoration: none; font-size: 13px; font-weight: 500;
+      padding: 8px 13px; border-radius: 8px;
+      transition: background .2s, color .2s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .nav-links .cta-link a {
+      background: var(--green); color: #fff; padding: 8px 18px; margin-left: 6px;
+    }
+    .nav-links .cta-link a:hover { background: var(--green-dark); }
+    .nav-links .fb-link a {
+      display: flex; align-items: center; gap: 5px;
+    }
+    .nav-links .fb-link .material-icons { font-size: 16px; }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero {
+      height: 100vh; min-height: 600px;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,.62) 0%,
+          rgba(10,25,5,.55) 50%,
+          rgba(0,0,0,.75) 100%
+        ),
+        url('https://www.rjfrancismotorcycles.co.uk/s/cc_images/teaserbox_2494194800.JPG?t=1701704399')
+          center / cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 80px 24px 60px;
+      position: relative; overflow: hidden;
+    }
+
+    /* subtle green vignette at bottom */
+    .hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 160px;
+      background: linear-gradient(to top, rgba(51,105,30,.35), transparent);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(124,179,66,.18); border: 1px solid rgba(124,179,66,.4);
+      color: var(--green-light); font-size: 12px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 100px;
+      margin-bottom: 28px; position: relative; z-index: 1;
+    }
+    .hero-eyebrow .material-icons { font-size: 14px; }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 74px);
+      font-weight: 900; color: #fff; line-height: 1.04;
+      letter-spacing: -1.5px; margin-bottom: 20px;
+      max-width: 920px; position: relative; z-index: 1;
+      text-shadow: 0 2px 20px rgba(0,0,0,.5);
+    }
+    .hero h1 em { color: var(--green-light); font-style: normal; }
+
+    .hero-sub {
+      font-size: clamp(15px, 2.5vw, 19px); color: rgba(255,255,255,.82);
+      max-width: 560px; line-height: 1.65; margin-bottom: 44px;
+      font-weight: 300; position: relative; z-index: 1;
+      text-shadow: 0 1px 8px rgba(0,0,0,.5);
+    }
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      position: relative; z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: inherit; font-weight: 600; font-size: 14px; letter-spacing: .3px;
+      padding: 14px 28px; border-radius: 10px; border: none; cursor: pointer;
+      text-decoration: none; transition: transform .15s, box-shadow .15s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--green); color: #fff;
+      box-shadow: 0 4px 15px rgba(124,179,66,.4);
+    }
+    .btn-primary:hover { background: var(--green-dark); box-shadow: 0 6px 22px rgba(124,179,66,.5); }
+    .btn-outline {
+      background: rgba(255,255,255,.1); color: #fff;
+      border: 2px solid rgba(255,255,255,.45);
+      backdrop-filter: blur(4px);
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,.16); }
+    .btn .material-icons { font-size: 20px; }
+
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,.4); font-size: 11px; letter-spacing: 1.5px;
+      text-transform: uppercase; z-index: 1;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+    .hero-scroll .material-icons { font-size: 22px; }
+    @keyframes bob {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ── STATS BAR ──────────────────────────────────────────── */
+    .stats-bar {
+      background: var(--green);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .stat {
+      padding: 28px 24px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,.22);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number { font-size: 42px; font-weight: 900; color: #fff; line-height: 1; letter-spacing: -1px; }
+    .stat-label  { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.82); margin-top: 4px; text-transform: uppercase; letter-spacing: .5px; }
+
+    /* ── SHARED ─────────────────────────────────────────────── */
+    section { padding: 96px 24px; }
+    .section-inner { max-width: 1160px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--green-dark); font-size: 12px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 20px; height: 2px; background: var(--green);
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px); font-weight: 800;
+      line-height: 1.1; letter-spacing: -.5px; margin-bottom: 16px;
+    }
+    .section-body {
+      font-size: 16px; color: var(--ink-light); line-height: 1.7;
+      max-width: 560px; margin-bottom: 48px;
+    }
+
+    /* ── PRODUCTS ────────────────────────────────────────────── */
+    .products { background: var(--surface-2); }
+
+    .product-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    }
+    .product-card {
+      border-radius: var(--radius); overflow: hidden;
+      background: var(--surface); box-shadow: var(--elev1);
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer; text-decoration: none; color: inherit; display: block;
+      position: relative;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--elev3); }
+
+    .product-card-image {
+      height: 280px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-card--moto .product-card-image {
+      background: linear-gradient(135deg, #0d1b0a 0%, #1a3312 50%, #0f2208 100%);
+    }
+    .product-card--cycle .product-card-image {
+      background: linear-gradient(135deg, #0a1520 0%, #162030 50%, #0c1a2e 100%);
+    }
+    .product-card-image svg { width: 230px; height: 145px; opacity: .85; }
+
+    .product-card-badge {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--green); color: #fff;
+      font-size: 11px; font-weight: 700; letter-spacing: .5px;
+      text-transform: uppercase; padding: 5px 12px; border-radius: 100px;
+    }
+    .product-card-body { padding: 28px; }
+    .product-card-body h3 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .product-card-body p  { font-size: 14px; color: var(--ink-light); line-height: 1.6; margin-bottom: 20px; }
+
+    .card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--green-dark); font-weight: 600; font-size: 14px;
+      text-decoration: none; transition: gap .2s;
+    }
+    .card-link:hover { gap: 10px; }
+    .card-link .material-icons { font-size: 18px; }
+
+    /* ── SERVICES ────────────────────────────────────────────── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 20px 24px;
+      transition: box-shadow .25s, border-color .25s, transform .25s;
+    }
+    .service-card:hover {
+      box-shadow: var(--elev2); border-color: var(--green-light);
+      transform: translateY(-4px);
+    }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .service-icon .material-icons { color: var(--green-dark); font-size: 26px; }
+    .service-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .service-card p  { font-size: 13px; color: var(--ink-light); line-height: 1.6; }
+
+    /* ── BRANDS ──────────────────────────────────────────────── */
+    .brands { background: var(--surface-2); }
+    .brands-intro { text-align: center; margin-bottom: 48px; }
+    .brands-intro .section-label { justify-content: center; }
+    .brands-intro .section-label::before { display: none; }
+    .brands-intro .section-title { margin-bottom: 12px; }
+    .brands-intro .section-body { margin: 0 auto; text-align: center; }
+
+    .brands-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    }
+    .brand-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm, 8px); padding: 20px 16px;
+      text-decoration: none; color: var(--ink);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+      text-align: center;
+    }
+    .brand-card:hover {
+      border-color: var(--green); box-shadow: var(--elev2);
+      transform: translateY(-3px);
+    }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-icon .material-icons { color: var(--green-dark); font-size: 22px; }
+    .brand-name {
+      font-size: 14px; font-weight: 700; letter-spacing: .2px;
+    }
+    .brand-type {
+      font-size: 11px; color: var(--ink-light); font-weight: 500;
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+
+    .brands-note {
+      text-align: center; margin-top: 32px;
+      font-size: 14px; color: var(--ink-light);
+    }
+    .brands-note a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
+    .brands-note a:hover { text-decoration: underline; }
+
+    /* ── ABOUT ───────────────────────────────────────────────── */
+    .about { background: var(--surface); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-visual-main {
+      height: 420px; border-radius: var(--radius);
+      background: linear-gradient(135deg, #0d1b0a 0%, #1a3312 60%, #0f2208 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--elev3); overflow: hidden;
+    }
+    .about-visual-main svg { width: 280px; height: 175px; opacity: .75; }
+    .about-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 130px; height: 130px; border-radius: 50%;
+      background: var(--green);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: var(--elev2); color: #fff; text-align: center;
+    }
+    .about-badge-num  { font-size: 36px; font-weight: 900; line-height: 1; }
+    .about-badge-text { font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+
+    .about-pillars { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .pillar { display: flex; align-items: flex-start; gap: 14px; }
+    .pillar-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .pillar-icon .material-icons { color: var(--green-dark); font-size: 20px; }
+    .pillar-text h5 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .pillar-text p  { font-size: 13px; color: var(--ink-light); line-height: 1.5; }
+
+    /* ── TESTIMONIALS ────────────────────────────────────────── */
+    .testimonials { background: #0f1a0b; }
+    .testimonials .section-title { color: #fff; }
+
+    .testimonial-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(124,179,66,.2);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .stars { color: var(--green-light); font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+    .testimonial-card blockquote {
+      font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.68);
+      margin-bottom: 20px; font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--green); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px;
+    }
+    .author-name  { font-size: 14px; font-weight: 700; color: #fff; }
+    .author-since { font-size: 12px; color: rgba(255,255,255,.38); }
+
+    /* ── CONTACT ─────────────────────────────────────────────── */
+    .contact { background: var(--surface-2); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 420px; gap: 40px; align-items: start;
+    }
+    .map-placeholder {
+      height: 420px; border-radius: var(--radius);
+      background: linear-gradient(135deg, #e8f0e4 0%, #d4e6cc 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; color: #78909c; box-shadow: var(--elev1);
+    }
+    .map-placeholder .material-icons { font-size: 48px; color: var(--green); }
+    .map-placeholder p { font-size: 14px; font-weight: 500; color: var(--ink-mid); }
+
+    .contact-card {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 32px; box-shadow: var(--elev2);
+    }
+    .contact-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 24px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-of-type { border-bottom: none; }
+    .contact-item .material-icons { color: var(--green); font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .contact-item-text strong { display: block; font-size: 12px; font-weight: 600; color: var(--ink-light); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .5px; }
+    .contact-item-text span  { font-size: 15px; color: var(--ink); }
+
+    .hours-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px;
+      font-size: 13px; color: var(--ink-mid); margin-top: 8px;
+    }
+    .hours-grid .day  { font-weight: 500; }
+    .hours-grid .time { color: var(--ink-light); }
+
+    .contact-cta { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .btn-full { width: 100%; justify-content: center; }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--border); }
+    .btn-facebook {
+      background: #1877F2; color: #fff;
+      box-shadow: 0 4px 14px rgba(24,119,242,.3);
+    }
+    .btn-facebook:hover { background: #1565c0; }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer { background: #080f05; padding: 64px 24px 32px; }
+    .footer-inner { max-width: 1160px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-brand p {
+      color: rgba(255,255,255,.4); font-size: 13px; line-height: 1.7;
+      margin-top: 16px; max-width: 260px;
+    }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.5); cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s; text-decoration: none;
+    }
+    .social-btn.facebook:hover { background: #1877F2; color: #fff; border-color: #1877F2; }
+    .social-btn.insta:hover    { background: #E1306C; color: #fff; border-color: #E1306C; }
+    .social-btn .material-icons { font-size: 17px; }
+
+    .footer-col h5 {
+      color: #fff; font-size: 12px; font-weight: 700;
+      letter-spacing: .8px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a  {
+      color: rgba(255,255,255,.4); font-size: 14px; text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--green-light); }
+
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 28px; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p, .footer-bottom a {
+      color: rgba(255,255,255,.25); font-size: 12px; text-decoration: none;
+    }
+    .footer-bottom a:hover { color: rgba(255,255,255,.6); }
+
+    /* ── NOTICE ─────────────────────────────────────────────── */
+    .notice {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f1a0b; color: rgba(255,255,255,.75);
+      padding: 9px 20px; border-radius: 100px;
+      font-size: 12px; font-weight: 500;
+      box-shadow: var(--elev3); z-index: 999;
+      white-space: nowrap; border: 1px solid rgba(124,179,66,.3);
+    }
+    .notice strong { color: var(--green-light); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .brands-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .product-grid     { grid-template-columns: 1fr; }
+      .services-grid    { grid-template-columns: repeat(2, 1fr); }
+      .about-grid       { grid-template-columns: 1fr; }
+      .about-visual     { display: none; }
+      .contact-grid     { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .footer-top       { grid-template-columns: 1fr 1fr; }
+      .stats-bar        { grid-template-columns: 1fr; }
+      .stat             { border-right: none; border-bottom: 1px solid rgba(255,255,255,.2); }
+      .nav-links        { display: none; }
+      .brands-grid      { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-top    { grid-template-columns: 1fr; }
+      .brands-grid   { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────── -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img class="nav-logo-img"
+         src="https://www.rjfrancismotorcycles.co.uk/s/misc/logo.jpg?t=1774317468"
+         alt="R.J. Francis logo"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+    <div class="nav-logo-badge" style="display:none">RJF</div>
+    <div class="nav-logo-text">
+      <strong>R.J. Francis</strong>
+      <span>Motorcycles &amp; Cycles Direct</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Motorcycles</a></li>
+    <li><a href="#products">Bicycles</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Find Us</a></li>
+    <li class="fb-link"><a href="https://www.facebook.com/profile.php?id=100063762002170" target="_blank" rel="noopener">
+      <span class="material-icons">thumb_up</span>Like Us
+    </a></li>
+    <li class="cta-link"><a href="#contact">Book a Service</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="material-icons">place</span>
+    Fakenham, Norfolk — Est. 1925
+  </div>
+  <h1>Norfolk's <em>Two-Wheel</em><br>Specialists</h1>
+  <p class="hero-sub">
+    Nearly 100 years of expertise across three generations.
+    Whether you ride on two wheels or pedal them — we've got you covered.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#products">
+      <span class="material-icons">two_wheeler</span>
+      Browse Motorcycles
+    </a>
+    <a class="btn btn-outline" href="#products">
+      <span class="material-icons">directions_bike</span>
+      Browse Bicycles
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <span class="material-icons">keyboard_arrow_down</span>
+    Scroll
+  </div>
+</section>
+
+<!-- ── STATS BAR ────────────────────────────────────────────────── -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-number">~100</div>
+    <div class="stat-label">Years in Business</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">3</div>
+    <div class="stat-label">Generations of Expertise</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">1</div>
+    <div class="stat-label">Family. Your Bikes in Safe Hands.</div>
+  </div>
+</div>
+
+<!-- ── PRODUCTS ─────────────────────────────────────────────────── -->
+<section class="products" id="products">
+  <div class="section-inner">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Two Wheels, Endless Possibilities</h2>
+    <p class="section-body">
+      From powerful motorcycles to everyday bicycles — we stock, service and supply
+      everything you need on two wheels, right here in the heart of Norfolk.
+    </p>
+    <div class="product-grid">
+
+      <!-- Motorcycles -->
+      <a class="product-card product-card--moto" href="#">
+        <div class="product-card-image">
+          <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="55" cy="100" r="32" stroke="#9CCC65" stroke-width="6"/>
+            <circle cx="55" cy="100" r="18" stroke="#9CCC65" stroke-width="3" stroke-dasharray="4 4"/>
+            <circle cx="55" cy="100" r="5" fill="#9CCC65"/>
+            <circle cx="170" cy="100" r="32" stroke="#9CCC65" stroke-width="6"/>
+            <circle cx="170" cy="100" r="18" stroke="#9CCC65" stroke-width="3" stroke-dasharray="4 4"/>
+            <circle cx="170" cy="100" r="5" fill="#9CCC65"/>
+            <path d="M55 100 L90 60 L140 55 L170 100" stroke="#9CCC65" stroke-width="5" stroke-linecap="round"/>
+            <path d="M90 60 L115 40 L155 42 L170 68" stroke="#9CCC65" stroke-width="4" stroke-linecap="round"/>
+            <rect x="88" y="68" width="52" height="30" rx="4" fill="rgba(156,204,101,.15)" stroke="#9CCC65" stroke-width="2"/>
+            <ellipse cx="120" cy="50" rx="28" ry="12" fill="rgba(156,204,101,.2)" stroke="#9CCC65" stroke-width="2"/>
+            <path d="M158 42 L165 30 M158 42 L168 36" stroke="#9CCC65" stroke-width="3" stroke-linecap="round"/>
+            <path d="M90 60 C100 52 125 50 140 55" stroke="#9CCC65" stroke-width="6" stroke-linecap="round"/>
+            <path d="M160 70 L170 100" stroke="#9CCC65" stroke-width="4" stroke-linecap="round"/>
+            <path d="M88 90 C70 95 60 98 40 105" stroke="#9CCC65" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 3"/>
+          </svg>
+          <div class="product-card-badge">Sales &amp; Service</div>
+        </div>
+        <div class="product-card-body">
+          <h3>Motorcycles</h3>
+          <p>From commuter machines to touring bikes — we sell, service and support all makes and models. Bring yours in for a check-up, or come find your next ride.</p>
+          <span class="card-link">View motorcycles <span class="material-icons">arrow_forward</span></span>
+        </div>
+      </a>
+
+      <!-- Bicycles -->
+      <a class="product-card product-card--cycle" href="#">
+        <div class="product-card-image">
+          <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="100" r="32" stroke="#7CB342" stroke-width="6"/>
+            <circle cx="60" cy="100" r="18" stroke="#7CB342" stroke-width="3" stroke-dasharray="4 4"/>
+            <circle cx="60" cy="100" r="5" fill="#7CB342"/>
+            <circle cx="160" cy="100" r="32" stroke="#7CB342" stroke-width="6"/>
+            <circle cx="160" cy="100" r="18" stroke="#7CB342" stroke-width="3" stroke-dasharray="4 4"/>
+            <circle cx="160" cy="100" r="5" fill="#7CB342"/>
+            <path d="M60 100 L90 55 L110 100 Z" stroke="#7CB342" stroke-width="4" stroke-linejoin="round" fill="rgba(124,179,66,.1)"/>
+            <path d="M90 55 L140 55 L160 100 L110 100" stroke="#7CB342" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="90" y1="55" x2="85" y2="40" stroke="#7CB342" stroke-width="4" stroke-linecap="round"/>
+            <line x1="78" y1="40" x2="94" y2="40" stroke="#7CB342" stroke-width="5" stroke-linecap="round"/>
+            <line x1="140" y1="55" x2="148" y2="38" stroke="#7CB342" stroke-width="4" stroke-linecap="round"/>
+            <path d="M142 36 L158 36 M142 36 Q138 42 136 48 M158 36 Q160 42 162 48" stroke="#7CB342" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="110" cy="100" r="8" stroke="#7CB342" stroke-width="3"/>
+            <line x1="102" y1="105" x2="95" y2="115" stroke="#7CB342" stroke-width="3" stroke-linecap="round"/>
+            <line x1="118" y1="95" x2="125" y2="85" stroke="#7CB342" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="product-card-badge">All Ages &amp; Abilities</div>
+        </div>
+        <div class="product-card-body">
+          <h3>Bicycles</h3>
+          <p>Road, hybrid, mountain and kids bikes. Whether you're cycling to work or exploring the Norfolk countryside, we'll find the right bike and keep it running smoothly.</p>
+          <span class="card-link">View bicycles <span class="material-icons">arrow_forward</span></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ──────────────────────────────────────────────────── -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Expert Service, Every Time</h2>
+    <p class="section-body">
+      Our workshop handles everything from routine services to full restorations — for both motorcycles and bicycles.
+    </p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><span class="material-icons">two_wheeler</span></div>
+        <h4>Motorcycle Sales</h4>
+        <p>New and used motorcycles sourced and sold with honest advice from people who actually ride.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><span class="material-icons">build</span></div>
+        <h4>Servicing &amp; Repairs</h4>
+        <p>Full workshop servicing for motorcycles and bicycles. From punctures to engine rebuilds.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><span class="material-icons">directions_bike</span></div>
+        <h4>Bicycle Sales</h4>
+        <p>A hand-picked range of bicycles for all ages, budgets and abilities — with expert fitting advice.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><span class="material-icons">inventory_2</span></div>
+        <h4>Parts &amp; Accessories</h4>
+        <p>Helmets, gear, oil, tyres and components. If we don't have it in stock, we'll get it quickly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BRANDS ────────────────────────────────────────────────────── -->
+<section class="brands" id="brands">
+  <div class="section-inner">
+    <div class="brands-intro">
+      <div class="section-label">Brands We Stock</div>
+      <h2 class="section-title">Quality Bikes You Can Trust</h2>
+      <p class="section-body">
+        We're proud to stock and support a carefully chosen range of bicycle brands,
+        from premium performance bikes to family-friendly everyday rides.
+      </p>
+    </div>
+
+    <div class="brands-grid">
+      <a class="brand-card" href="https://www.merida-bikes.com" target="_blank" rel="noopener">
+        <div class="brand-icon"><span class="material-icons">directions_bike</span></div>
+        <div class="brand-name">Merida</div>
+        <div class="brand-type">Road &amp; MTB</div>
+      </a>
+      <a class="brand-card" href="https://www.claudbutler.co.uk" target="_blank" rel="noopener">
+        <div class="brand-icon"><span class="material-icons">directions_bike</span></div>
+        <div class="brand-name">Claud Butler</div>
+        <div class="brand-type">Road &amp; Hybrid</div>
+      </a>
+      <a class="brand-card" href="https://www.dawescycles.com" target="_blank" rel="noopener">
+        <div class="brand-icon"><span class="material-icons">directions_bike</span></div>
+        <div class="brand-name">Dawes</div>
+        <div class="brand-type">Hybrid &amp; Touring</div>
+      </a>
+      <a class="brand-card" href="https://www.squishbikes.co.uk" target="_blank" rel="noopener">
+        <div class="brand-icon"><span class="material-icons">child_care</span></div>
+        <div class="brand-name">Squish</div>
+        <div class="brand-type">Kids Bikes</div>
+      </a>
+      <a class="brand-card" href="https://ebco.co.uk" target="_blank" rel="noopener">
+        <div class="brand-icon"><span class="material-icons">electric_bike</span></div>
+        <div class="brand-name">EBCO</div>
+        <div class="brand-type">Electric Bikes</div>
+      </a>
+      <a class="brand-card" href="https://www.corratec.com" target="_blank" rel="noopener">
+        <div class="brand-icon"><span class="material-icons">electric_bike</span></div>
+        <div class="brand-name">Corratec</div>
+        <div class="brand-type">E-Bikes</div>
+      </a>
+      <a class="brand-card" href="https://www.powabyke.co.uk" target="_blank" rel="noopener">
+        <div class="brand-icon"><span class="material-icons">electric_bike</span></div>
+        <div class="brand-name">Powabyke</div>
+        <div class="brand-type">Electric Bikes</div>
+      </a>
+      <a class="brand-card" href="#">
+        <div class="brand-icon"><span class="material-icons">directions_bike</span></div>
+        <div class="brand-name">MBM</div>
+        <div class="brand-type">Mountain Bikes</div>
+      </a>
+      <a class="brand-card" href="#">
+        <div class="brand-icon"><span class="material-icons">directions_bike</span></div>
+        <div class="brand-name">Probike</div>
+        <div class="brand-type">General Cycles</div>
+      </a>
+      <a class="brand-card" href="#">
+        <div class="brand-icon"><span class="material-icons">directions_bike</span></div>
+        <div class="brand-name">Python</div>
+        <div class="brand-type">General Cycles</div>
+      </a>
+    </div>
+
+    <p class="brands-note">
+      Don't see your brand? We service <strong>all makes and models</strong> in our workshop.
+      <a href="#contact">Get in touch →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────────────────── -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-visual-main">
+          <svg viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="65" cy="115" r="36" stroke="#7CB342" stroke-width="5"/>
+            <circle cx="65" cy="115" r="20" stroke="#7CB342" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <circle cx="65" cy="115" r="6" fill="#7CB342"/>
+            <circle cx="195" cy="115" r="36" stroke="#7CB342" stroke-width="5"/>
+            <circle cx="195" cy="115" r="20" stroke="#7CB342" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <circle cx="195" cy="115" r="6" fill="#7CB342"/>
+            <path d="M65 115 L95 68 L155 62 L195 115" stroke="#7CB342" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M95 68 L118 46 L168 48 L195 78" stroke="#7CB342" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="135" cy="58" rx="32" ry="14" fill="rgba(124,179,66,.2)" stroke="#7CB342" stroke-width="2"/>
+            <rect x="100" y="80" width="55" height="30" rx="5" fill="rgba(124,179,66,.12)" stroke="#7CB342" stroke-width="2"/>
+            <path d="M176 48 L185 34 M176 48 L188 42" stroke="#7CB342" stroke-width="3" stroke-linecap="round"/>
+            <path d="M100 105 C80 110 68 113 45 120" stroke="#7CB342" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4"/>
+          </svg>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">~100</div>
+          <div class="about-badge-text">Years<br>Trading</div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Three Generations of Two-Wheel Passion</h2>
+        <p class="section-body">
+          R.J. Francis Motorcycles and Cycles Direct has been at the heart of Norfolk's two-wheel community for nearly a century. Based in Fakenham, this family-run business has passed down its knowledge and passion through three generations — and we're still going strong.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon"><span class="material-icons">verified</span></div>
+            <div class="pillar-text">
+              <h5>Honest, Reliable Service</h5>
+              <p>No pushy sales, no unnecessary work. Just straight-talking advice from people who know bikes.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon"><span class="material-icons">groups</span></div>
+            <div class="pillar-text">
+              <h5>Community-Rooted</h5>
+              <p>We've served Norfolk riders and cyclists for generations. Our customers are our neighbours.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon"><span class="material-icons">price_check</span></div>
+            <div class="pillar-text">
+              <h5>Affordable Pricing</h5>
+              <p>Quality service at prices that reflect our values. We're here to help, not to upsell.</p>
+            </div>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="#contact">
+          <span class="material-icons">directions</span>
+          Visit the Shop
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ──────────────────────────────────────────────── -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--green-light)">What Customers Say</div>
+    <h2 class="section-title" style="margin-bottom:48px">Trusted by Norfolk Riders</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Brought my motorcycle in for a service and they had it done same day. Friendly, honest and really reasonably priced. Won't go anywhere else."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">MH</div>
+          <div><div class="author-name">Mark H.</div><div class="author-since">Customer since 2019</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Brilliant local shop. They sorted my daughter's bicycle in 20 minutes while we waited. Proper old-school service from people who genuinely care."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">SL</div>
+          <div><div class="author-name">Sarah L.</div><div class="author-since">Customer since 2021</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Three generations of knowledge in one shop. They knew exactly what was wrong before I'd even finished describing the problem. Highly recommended."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">TR</div>
+          <div><div class="author-name">Tom R.</div><div class="author-since">Customer since 2015</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ───────────────────────────────────────────────────── -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Find Us in Fakenham</h2>
+    <p class="section-body">Pop in, give us a call, or drop us a message. We're always happy to help with any two-wheel query, big or small.</p>
+    <div class="contact-grid">
+      <div class="map-placeholder">
+        <span class="material-icons">map</span>
+        <p>Interactive Map — Fakenham, Norfolk</p>
+        <p style="font-size:12px;color:var(--ink-light)">(Google Maps embed would go here)</p>
+      </div>
+      <div class="contact-card">
+        <h3>Contact &amp; Opening Hours</h3>
+        <div class="contact-item">
+          <span class="material-icons">place</span>
+          <div class="contact-item-text">
+            <strong>Address</strong>
+            <span>Fakenham, Norfolk</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="material-icons">phone</span>
+          <div class="contact-item-text">
+            <strong>Phone</strong>
+            <span>01328 000 000</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="material-icons">mail</span>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>info@rjfrancismotorcycles.co.uk</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="material-icons">schedule</span>
+          <div class="contact-item-text">
+            <strong>Opening Hours</strong>
+            <div class="hours-grid">
+              <span class="day">Monday – Friday</span><span class="time">9:00 – 17:30</span>
+              <span class="day">Saturday</span>        <span class="time">9:00 – 16:00</span>
+              <span class="day">Sunday</span>          <span class="time">Closed</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-cta">
+          <a class="btn btn-primary btn-full" href="tel:01328000000">
+            <span class="material-icons">phone</span> Call Us Now
+          </a>
+          <a class="btn btn-facebook btn-full"
+             href="https://www.facebook.com/profile.php?id=100063762002170"
+             target="_blank" rel="noopener">
+            <span class="material-icons">thumb_up</span> Like Us on Facebook
+          </a>
+          <a class="btn btn-secondary btn-full" href="mailto:info@rjfrancismotorcycles.co.uk">
+            <span class="material-icons">mail</span> Send an Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#" style="text-decoration:none">
+          <div class="nav-logo-badge">RJF</div>
+          <div class="nav-logo-text">
+            <strong style="color:#fff">R.J. Francis</strong>
+            <span>Motorcycles &amp; Cycles Direct</span>
+          </div>
+        </a>
+        <p>Norfolk's trusted two-wheel specialists since the 1920s. Three generations of family expertise, right here in Fakenham.</p>
+        <div class="footer-social">
+          <a class="social-btn facebook"
+             href="https://www.facebook.com/profile.php?id=100063762002170"
+             target="_blank" rel="noopener" aria-label="Facebook">
+            <span class="material-icons">thumb_up</span>
+          </a>
+          <a class="social-btn insta" href="#" aria-label="Instagram">
+            <span class="material-icons">photo_camera</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#">Motorcycles</a></li>
+          <li><a href="#">Bicycles</a></li>
+          <li><a href="#">Parts &amp; Accessories</a></li>
+          <li><a href="#">Kids Bikes</a></li>
+          <li><a href="#">E-Bikes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Brands</h5>
+        <ul>
+          <li><a href="https://www.merida-bikes.com" target="_blank" rel="noopener">Merida</a></li>
+          <li><a href="https://www.claudbutler.co.uk" target="_blank" rel="noopener">Claud Butler</a></li>
+          <li><a href="https://www.dawescycles.com" target="_blank" rel="noopener">Dawes</a></li>
+          <li><a href="https://ebco.co.uk" target="_blank" rel="noopener">EBCO</a></li>
+          <li><a href="https://www.corratec.com" target="_blank" rel="noopener">Corratec</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Find Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100063762002170" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 R.J. Francis Motorcycles and Cycles Direct. All rights reserved.</p>
+      <p>Fakenham, Norfolk &nbsp;·&nbsp; <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Site Map</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="notice">
+  <strong>Design Mockup</strong> — Placeholder content used where live data wasn't available
+</div>
+
+</body>
+</html>
